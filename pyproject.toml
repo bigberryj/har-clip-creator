@@ -1,0 +1,74 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "har-clip-creator"
+version = "0.1.0"
+description = "Turn HAR captures into reusable, opinionated CLIs."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+    {name = "Byron", email = "byron@geekshop.ca"},
+]
+keywords = ["har", "http-archive", "cli", "api", "mitmproxy", "devtools"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Code Generators",
+    "Topic :: System :: Networking :: Monitoring",
+]
+dependencies = [
+    "click>=8.1",
+    "requests>=2.31",
+    "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4",
+    "pytest-cov>=4.1",
+    "ruff>=0.1",
+    "mypy>=1.7",
+]
+live = [
+    "mitmproxy>=10.0",
+]
+
+[project.scripts]
+har-clip = "har_clip_creator.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/bigberryj/har-clip-creator"
+Issues = "https://github.com/bigberryj/har-clip-creator/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"har_clip_creator" = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --tb=short"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "N", "ASYNC", "S", "RUF"]
+ignore = ["S101", "B008"]  # asserts in tests; click defaults are fine
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+files = ["src"]
